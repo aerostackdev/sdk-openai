@@ -1,0 +1,65 @@
+{
+  "name": "@aerostack/sdk-openai",
+  "version": "0.10.0",
+  "description": "Use Aerostack workspace tools as OpenAI function-calling tools",
+  "author": "Aerostack",
+  "license": "MIT",
+  "type": "module",
+  "tshy": {
+    "sourceDialects": [
+      "@aerostack/sdk-openai/source"
+    ],
+    "exports": {
+      ".": "./src/index.ts",
+      "./package.json": "./package.json"
+    }
+  },
+  "sideEffects": false,
+  "scripts": {
+    "lint": "eslint --cache --max-warnings=0 src",
+    "build": "tshy",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@aerostack/core": "^0.10.0"
+  },
+  "peerDependencies": {
+    "openai": "^4.20.0"
+  },
+  "peerDependenciesMeta": {
+    "openai": {
+      "optional": false
+    }
+  },
+  "devDependencies": {
+    "openai": "^4.80.0",
+    "tshy": "^2.0.0",
+    "typescript": "~5.8.3",
+    "vitest": "^3.2.1"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "@aerostack/sdk-openai/source": "./src/index.ts",
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/commonjs/index.d.ts",
+        "default": "./dist/commonjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/commonjs/index.js",
+  "types": "./dist/commonjs/index.d.ts",
+  "module": "./dist/esm/index.js",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
